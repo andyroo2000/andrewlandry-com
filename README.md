@@ -1,6 +1,15 @@
 # andrewlandry.com
 
-Andrew Landry's personal website, built with Astro and TypeScript.
+[Visit andrewlandry.com](https://andrewlandry.com/)
+
+I built this site with Astro and TypeScript to share my cycling trips, electronic music, and work as a composer. Each experience has its own way to explore it.
+
+| [Japan Cycling Trips](https://andrewlandry.com/japan-cycling-trips/) | [Synth & Chill](https://andrewlandry.com/synth-and-chill/) | [Bear and Breakfast](https://andrewlandry.com/bear-and-breakfast/) |
+| --- | --- | --- |
+| [![Lake Akan and its position on the Hokkaido route](docs/preview/japan-cycling-trips.jpg)](https://andrewlandry.com/japan-cycling-trips/2026/lake-akan-01/) | [![Synthesizers and a waveform grid in the listening room](docs/preview/synth-and-chill.jpg)](https://andrewlandry.com/synth-and-chill/) | [![Original soundtrack and player](docs/preview/bear-and-breakfast.jpg)](https://andrewlandry.com/bear-and-breakfast/) |
+| Follow the route as the film plays, or share a particular stop. | Choose a recording and watch the visuals respond to its frequency bands. | Hear the score I composed for Gummy Cat’s game and explore the album credits. |
+
+[Development](#development) · [Architecture](#architecture) · [Cycling player](#japan-cycling-trips) · [Audio visualizations](#synth-and-chill)
 
 ## Homepage
 
