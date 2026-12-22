@@ -3,7 +3,10 @@
   "name": "andrewlandry-com",
   "compatibility_date": "2026-09-11",
   "workers_dev": true,
+  "main": "worker.js",
   "assets": {
+    "binding": "ASSETS",
+    "run_worker_first": true,
     "directory": "./dist",
     "not_found_handling": "none"
   },

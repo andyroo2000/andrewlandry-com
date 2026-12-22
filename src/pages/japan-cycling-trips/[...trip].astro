@@ -1,6 +1,8 @@
 ---
 import TripMap from '../../components/TripMap.astro';
 import ArrowUpRight from '../../components/ArrowUpRight.astro';
+import PageMetadata from '../../components/PageMetadata.astro';
+import ProjectCaption from '../../components/ProjectCaption.astro';
 import ThemeHead from '../../components/ThemeHead.astro';
 import { env } from 'node:process';
 import { trips, type TripYear } from '../../data/japan-trips';
@@ -13,13 +15,22 @@ export function getStaticPaths() {
     ...tripYears.flatMap(year => [
       { params: { trip: year }, props: { year } },
       ...tripSegments[year].map(segment => ({
-        params: { trip: `${year}/${segment.slug}` }, props: { year, seconds: segment.seconds },
+        params: { trip: `${year}/${segment.slug}` }, props: { year, story: segment.index + 1 },
       })),
     ]),
   ];
 }
-interface Props { year: TripYear; seconds?: number }
-const { year } = Astro.props;
+interface Props { year: TripYear; story?: number }
+const { year, story } = Astro.props;
+const landing = Astro.params.trip === undefined;
+const title = landing ? 'Japan Cycling Trips — Andrew Landry'
+  : `Japan Cycling Trips ${year}${story ? ` · Story ${story}` : ''} — Andrew Landry`;
+const summary = year === '2025'
+  ? 'Cycle through northern Hokkaido and the islands of Rishiri and Rebun in Andrew Landry’s 2025 film.'
+  : 'Follow Andrew Landry’s 2026 ride across Hokkaido through Kamikawa, Sounkyo and Abashiri.';
+const description = landing
+  ? 'Watch Andrew Landry’s 2025 and 2026 cycling trips across Hokkaido, Japan. A GPS map follows the photos and footage as each film plays.'
+  : `${story ? `Story ${story} of ${tripSegments[year].length}. ` : ''}${summary} The map follows the ride in sync with the film.`;
 const videoId = trips[year].videoId;
 const videoTitle = `Hokkaido cycling trip ${year}`;
 const localPreview = import.meta.env.DEV && Boolean(env.JAPAN_TRIP_MEDIA_DIR);
@@ -30,12 +41,14 @@ const localPreview = import.meta.env.DEV && Boolean(env.JAPAN_TRIP_MEDIA_DIR);
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <ThemeHead />
-    <meta name="description" content="Two cycling trips through Hokkaido, Japan. Films by Andrew Landry." />
+    <PageMetadata title={title} description={description}
+      canonicalPath={landing ? '/japan-cycling-trips/' : tripYearPath(year)}
+      image={`/images/japan-cycling-${year}.webp`} imageAlt={videoTitle}
+      imageType="image/webp" imageSize={[540, 960]} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <title>{`Japan Cycling Trips ${year} — Andrew Landry`}</title>
   </head>
   <body>
     <main class="trip-page" tabindex="-1" data-trip-page data-local-preview={localPreview}>
@@ -43,6 +56,7 @@ const localPreview = import.meta.env.DEV && Boolean(env.JAPAN_TRIP_MEDIA_DIR);
       <div class="title-wash" aria-hidden="true"></div>
       <a href="/" class="home" aria-label="Andrew Landry home"><span class="desktop-home">AL<span aria-hidden="true"><ArrowUpRight /></span></span><span class="mobile-home"><span aria-hidden="true">←</span> Home</span></a>
       <h1 aria-label="Japan Cycling Trips">Japan<br /><span>Cycling</span><br />Trips<span class="period">.</span></h1>
+      <ProjectCaption>I filmed two cycling trips across Hokkaido, Japan, and built an interactive player that synchronizes the footage with GPS data from my bike. Skip to any point in the film and the map follows you there.</ProjectCaption>
       <div class="trip-settings">
         <nav class="trip-switcher" aria-label="Choose a cycling trip">
           {tripYears.map(tripYear => <a href={tripYearPath(tripYear)} data-year={tripYear} aria-current={tripYear === year ? 'page' : undefined}>{tripYear}</a>)}
@@ -110,7 +124,7 @@ const localPreview = import.meta.env.DEV && Boolean(env.JAPAN_TRIP_MEDIA_DIR);
   .home:hover .desktop-home>span { transform: translate(3px, -3px); }
   .home>.desktop-home { margin-left: 0; font-size: inherit; letter-spacing: inherit; }
   .home>.mobile-home { display: none; }
-  h1 { position: absolute; left: 4vw; top: 50%; transform: translateY(-52%); margin: 0; font-size: clamp(58px, 6.7vw, 132px); line-height: .96; letter-spacing: -.065em; font-weight: 600; z-index: 2; }
+  h1 { position: absolute; left: 4vw; top: var(--title-top, 50%); transform: translateY(-52%); margin: 0; font-size: clamp(58px, 6.7vw, 132px); line-height: .96; letter-spacing: -.065em; font-weight: 600; z-index: 2; }
   h1 span { color: var(--lemon); }
   h1 .period { color: #fff; }
   .trip-settings { position: absolute; top: 30px; right: 3.2vw; z-index: 5; display: flex; align-items: center; gap: 20px; }
@@ -140,6 +154,10 @@ const localPreview = import.meta.env.DEV && Boolean(env.JAPAN_TRIP_MEDIA_DIR);
   .map-credit a:hover { text-decoration: underline; }
   .video-error { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 6; background: var(--site-card); color: var(--site-ink); margin: 0; padding: 10px 16px; white-space: nowrap; }
   ::selection { background: var(--lemon); color: var(--blue); }
+  @media (min-width: 901px) and (hover: hover) and (max-height: 560px) {
+    h1 { font-size: clamp(48px, 5.2vw, 84px); }
+    .home { top: 18px; }
+  }
   @media (min-width: 901px) and (max-width: 1200px) {
     .place { max-width: calc(26.8vw - 26px); padding: 6px; }
     .place-details { flex-direction: column; align-items: flex-start; gap: 5px; }

@@ -32,7 +32,7 @@ export function createTripLabels(root: HTMLElement) {
       element.setAttribute('width', String(origin.width));
       element.setAttribute('height', String(origin.height));
     }
-    const blockers = [...root.querySelectorAll<HTMLElement>('.film, h1, .home, .trip-switcher, [data-place], .map-credit')]
+    const blockers = [...root.querySelectorAll<HTMLElement>('.film, h1, .project-caption, .home, .trip-switcher, [data-place], .map-credit')]
       .filter(element => !element.hidden).map(element => {
         const bounds = element.getBoundingClientRect();
         const rect = document.createElementNS(svgNamespace, 'rect');

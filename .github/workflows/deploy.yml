@@ -45,7 +45,7 @@ jobs:
               verified=false
               for attempt in 1 2 3 4 5; do
                 echo "Verifying $site_url (attempt $attempt/5)"
-                if curl --fail --silent --show-error --connect-timeout 10 --max-time 20 \
+                if curl --fail --location --max-redirs 3 --proto-redir =https --silent --show-error --connect-timeout 10 --max-time 20 \
                   "$site_url" --output /tmp/deployed-page.html && \
                   cmp --silent "dist/$page" /tmp/deployed-page.html; then
                   verified=true

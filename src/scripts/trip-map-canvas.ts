@@ -130,6 +130,8 @@ export function createMapCanvas(map: HTMLElement, journeys: Record<TripYear, Map
       context.clearRect(0, 0, view.width, view.height);
       const visible = tileCoordinates(view).map(({ column, row, x, y }) => ({ ...tile(column, row, view.scale, year), x, y }));
       for (const { art, x, y } of visible) context.drawImage(art.canvas, x, y, TILE_SIZE, TILE_SIZE);
+      // At the first frame an empty stroke can leave the black land mask visible.
+      if (position === 0) return;
       const path = new Path2D();
       traceTripRoute(path, journeys[year], position);
       context.globalAlpha = .3;

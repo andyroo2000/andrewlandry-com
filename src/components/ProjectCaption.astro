@@ -1,0 +1,27 @@
+---
+import ArrowUpRight from './ArrowUpRight.astro';
+import './project-caption.css';
+---
+<section class="project-caption" aria-label="Project information">
+  <button class="about" type="button" aria-expanded="false" aria-controls="project-caption">
+    <span class="symbol" aria-hidden="true"></span>
+    <span class="label">About this project</span>
+  </button>
+  <div class="reveal" id="project-caption" inert aria-hidden="true">
+    <div class="clip">
+      <div class="words">
+        <p><slot /></p>
+        <a class="source" target="_blank" rel="noopener noreferrer"
+          href="https://github.com/andyroo2000/andrewlandry-com"
+          aria-label="View source on GitHub (opens in a new tab)">
+          View source <ArrowUpRight />
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  import { initProjectCaption } from '../scripts/project-caption';
+  const caption = document.querySelector<HTMLElement>('.project-caption');
+  if (caption) initProjectCaption(caption);
+</script>
