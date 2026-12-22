@@ -26,7 +26,7 @@ const profile = {
     jobTitle: 'Software Engineer',
     worksFor: { '@type': 'Organization', name: 'Adobe', url: 'https://www.adobe.com/' },
     homeLocation: { '@type': 'City', name: 'Durham, North Carolina' },
-    sameAs: [...links.map(link => link.href), 'https://www.behance.net/andrewlandry', 'https://x.com/Bits_and_Beeps'],
+    sameAs: [...links.map(link => link.href), 'https://www.behance.net/andrewlandry', 'https://x.com/Bits_and_Beeps', 'https://andrewlandry.bandcamp.com/'],
   },
 };
 ---
@@ -51,7 +51,7 @@ const profile = {
     <section class="identity" aria-label="Andrew Landry">
       <h1>ANDREW<br /><span>LANDRY</span></h1>
       <p class="intro">I’m a software engineer at Adobe. After more than a decade building Behance, I now work on Firefly.</p>
-      <nav class="featured-pages" aria-label="Films and music">
+      <nav class="featured-pages" aria-label="Films, music and soundtracks">
         <a href="/japan-cycling-trips/" class="featured-link" aria-labelledby="featured-trip-title" aria-describedby="featured-trip-detail">
           <span class="featured-title"><span id="featured-trip-title">Japan Cycling Trips</span><span class="featured-arrow" aria-hidden="true">→</span></span>
           <span class="featured-subtitle" id="featured-trip-detail">Hokkaido · 2025 &amp; 2026</span>
@@ -59,6 +59,10 @@ const profile = {
         <a href="/synth-and-chill/" class="featured-link" aria-labelledby="featured-synth-title" aria-describedby="featured-synth-detail">
           <span class="featured-title"><span id="featured-synth-title">Synth &amp; Chill</span><span class="featured-arrow" aria-hidden="true">→</span></span>
           <span class="featured-subtitle" id="featured-synth-detail">Basement synthesizer sessions</span>
+        </a>
+        <a href="/bear-and-breakfast/" class="featured-link" aria-labelledby="featured-album-title" aria-describedby="featured-album-detail">
+          <span class="featured-title"><span id="featured-album-title">Bear and Breakfast</span><span class="featured-arrow" aria-hidden="true">→</span></span>
+          <span class="featured-subtitle" id="featured-album-detail">Original game soundtrack · Composer</span>
         </a>
       </nav>
     </section>
@@ -104,12 +108,12 @@ const profile = {
     grid-template-columns: 55fr 45fr;
   }
   .identity {
-    padding: clamp(26px, calc(17vh - 76px), 60px) 7.5%;
+    padding: clamp(22px, calc(17vh - 108px), 55px) 7.5%;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: flex-start;
-    gap: clamp(23px, 3.3vh, 40px);
+    gap: clamp(18px, 2.8vh, 32px);
   }
   h1 {
     font-size: clamp(65px, 11.2vw, 210px);
@@ -126,7 +130,7 @@ const profile = {
     letter-spacing: -.018em;
     text-wrap: pretty;
   }
-  .featured-pages { display: flex; flex-direction: column; gap: 18px; max-width: 100%; }
+  .featured-pages { display: flex; flex-direction: column; gap: clamp(8px, 1.65vh, 18px); max-width: 100%; }
   .featured-link {
     display: flex;
     flex-direction: column;
@@ -221,9 +225,14 @@ const profile = {
     .link-copy strong { font-size: 30px; }
     .seal { width: 76px; height: 76px; font-size: 37px; top: -42px; }
   }
+  @media (min-width: 701px) and (max-height: 780px) {
+    h1 { font-size: min(10.25vw, 17vh); }
+    .featured-link { gap: 6px; }
+  }
   @media (max-width: 700px) {
     .id-page { grid-template-columns: 1fr; }
-    .identity { padding: 75px 7% 40px; min-height: 280px; gap: 23px; }
+    .identity { padding: 44px 7% 40px; min-height: 280px; gap: 20px; }
+    .featured-pages { gap: 11px; }
     .intro { font-size: 17px; }
     h1 { font-size: 17vw; line-height: .96; }
     .links-panel { padding: 70px 10% 60px; }

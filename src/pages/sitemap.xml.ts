@@ -6,6 +6,7 @@ import tracks from '../data/synth-tracks.json';
 export const GET: APIRoute = ({ site }) => {
   const paths = [
     '/', '/japan-cycling-trips/', ...tripYears.map(tripYearPath), '/synth-and-chill/',
+    '/bear-and-breakfast/',
     ...tracks.map(track => `/synth-and-chill/${encodeURIComponent(track.slug)}/`),
   ];
   const entries = paths.map(path => `  <url><loc>${new URL(path, site).href}</loc></url>`);

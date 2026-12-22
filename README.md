@@ -5,10 +5,18 @@ Andrew Landry's personal website, built with Astro and TypeScript.
 ## Homepage
 
 The homepage at `/` uses the Blue Frequency design: cobalt and lemon colors,
-oversized typography, featured Japan Cycling Trips and Synth & Chill links beneath
+oversized typography, featured film and music links beneath
 the name, and a tilted card linking to GitHub, LinkedIn, and Instagram.
 `/japan-cycling-trips/` extends that design with portrait films and
 a full-screen Hokkaido map that follows playback on desktop. Mobile shows the video.
+The film and synth pages include a keyboard-accessible About this project caption.
+The Bear and Breakfast page links to the game credits, Bandcamp, Spotify, and the
+vinyl release. Its Bandcamp album embed starts on track 2, Breakfast (Pinefall Day).
+The player stays paused until a visitor starts it.
+
+The sitemap includes the homepage, three projects, both year films and nine synth tracks.
+Individual story URLs remain shareable and use the year film as their search canonical.
+The homepage has a public Google Search Console verification tag and ProfilePage data.
 
 ## Development
 
@@ -270,9 +278,10 @@ track. Existing slug links and audio-analysis IDs remain unchanged. Keep
 ## Deployment
 
 The **Deploy** workflow checks, builds, and publishes pushes to `main` to
-<https://andrewlandry.com/>. Both the main domain and
-<https://www.andrewlandry.com/> serve the site. The workflow verifies that the
-homepage, cycling page, and synth page at both addresses match the generated build. Manual runs are available from GitHub
+<https://andrewlandry.com/>. The Worker redirects HTTP, www and workers.dev
+requests to this origin with an HTTP 308, preserving the path and query.
+The workflow follows redirects to verify the homepage, project pages and sitemap
+against the generated build. Manual runs are available from GitHub
 Actions on `main`; deployment runs are serialized.
 
 GitHub stores `CLOUDFLARE_API_TOKEN` as an Actions secret and

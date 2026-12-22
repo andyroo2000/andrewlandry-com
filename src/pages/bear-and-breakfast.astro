@@ -1,0 +1,405 @@
+---
+import ArrowUpRight from '../components/ArrowUpRight.astro';
+import PageMetadata from '../components/PageMetadata.astro';
+
+const title = 'Bear and Breakfast — Original Game Soundtrack by Andrew Landry';
+const description = 'Listen to Andrew Landry’s original score for Bear and Breakfast, a game by Gummy Cat. Stream the soundtrack on Bandcamp or Spotify and explore the vinyl edition.';
+const bandcamp = 'https://andrewlandry.bandcamp.com/album/bear-and-breakfast-original-game-soundtrack';
+const spotify = 'https://open.spotify.com/album/0nSslwvwaUOqEpJQKCxGWk';
+const cover = 'https://f4.bcbits.com/img/a2976485553_5.jpg';
+const album = {
+  '@context': 'https://schema.org',
+  '@type': 'MusicAlbum',
+  name: 'Bear and Breakfast (Original Game Soundtrack)',
+  url: new URL(Astro.url.pathname, Astro.site).href,
+  image: cover,
+  byArtist: { '@type': 'Person', '@id': new URL('#andrew-landry', Astro.site).href, name: 'Andrew Landry' },
+  datePublished: '2023-06-29',
+  sameAs: [bandcamp, spotify],
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0e4337" />
+    <PageMetadata title={title} description={description} image={cover}
+      imageAlt="Bear and Breakfast original game soundtrack cover" imageType="image/jpeg" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(album).replace(/</g, '\\u003c')} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header>
+      <a href="/" aria-label="Andrew Landry home">AL <ArrowUpRight /></a>
+      <a href="https://www.bear.game/credits" target="_blank" rel="noopener noreferrer">Game credits <ArrowUpRight /></a>
+    </header>
+    <main>
+      <div class="copy">
+        <div class="eyebrow">
+          <svg viewBox="0 0 35 28" aria-hidden="true"><path d="M2 11v6m5-10v14M12 2v24m5-18v12m5-15v18m5-13v8m5-6v4" /></svg>
+          Original game soundtrack
+        </div>
+        <h1>Bear and<br /><span>Breakfast.</span></h1>
+        <p>I composed the music for Gummy Cat’s game about a bear running a bed and breakfast in the woods.</p>
+        <nav aria-label="Soundtrack links">
+          <a href={bandcamp} target="_blank" rel="noopener noreferrer">Bandcamp <ArrowUpRight /></a>
+          <a href={spotify} target="_blank" rel="noopener noreferrer">Spotify <ArrowUpRight /></a>
+          <a href="https://www.iam8bit.com/products/bear-and-breakfast-2xlp" target="_blank" rel="noopener noreferrer">Vinyl <ArrowUpRight /></a>
+        </nav>
+      </div>
+      <section class="record" aria-label="Listen to the soundtrack">
+        <div class="vinyl" aria-hidden="true"></div>
+        <a class="album" href={bandcamp} target="_blank" rel="noopener noreferrer" aria-label="Open Bear and Breakfast on Bandcamp">
+          <div class="credits" aria-hidden="true">Bear and Breakfast<small>Music by Andrew Landry</small></div>
+          <img src={cover} alt="Bear and Breakfast album artwork" referrerpolicy="no-referrer" onerror="this.style.display='none'" />
+        </a>
+        <div class="listen">
+          <div class="artist">Andrew Landry<small>Soundtrack · 2023</small></div>
+          <!-- Keep the whole album available, starting with Breakfast (Pinefall Day) on track 2. -->
+          <iframe title="Play Breakfast (Pinefall Day) and the rest of the album on Bandcamp"
+            src="https://bandcamp.com/EmbeddedPlayer/album=1511713906/size=small/bgcol=ffffff/linkcol=0e4337/artwork=none/transparent=true/t=2/"
+            referrerpolicy="no-referrer"></iframe>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
+<style>
+  * {
+    box-sizing: border-box;
+  }
+  :global(:root) {
+    --forest: #0e4337;
+    --paper: #fffaf0;
+    --sun: #f2f76c;
+    --ink: #062d26;
+  }
+  :global(body) {
+    margin: 0;
+    background: var(--forest);
+    color: var(--paper);
+    font:
+      500 16px 'Space Grotesk',
+      sans-serif;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.56em;
+    min-height: 44px;
+  }
+  a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+  a:focus-visible {
+    outline: 3px solid var(--sun);
+    outline-offset: 6px;
+  }
+  a :global(svg) {
+    width: 0.9em;
+    height: 0.9em;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    fill: none;
+    transition: transform 0.18s ease;
+  }
+  a:hover :global(svg) {
+    transform: translate(2px, -2px);
+  }
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: clamp(18px, 3.6vh, 44px) 5.3vw 0;
+  }
+  header a:first-child {
+    font-size: 24px;
+    letter-spacing: -0.085em;
+    font-weight: 700;
+  }
+  header a:last-child {
+    font-size: 14px;
+  }
+  main {
+    overflow-x: clip;
+    display: grid;
+    max-width: 2000px;
+    width: 100%;
+    margin: auto;
+    align-items: center;
+    grid-template-columns: 49fr 51fr;
+    padding: 5vh 5.3vw 11vh;
+    gap: 3vw;
+    flex: 1;
+  }
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    letter-spacing: -0.015em;
+    font-size: clamp(15px, 1.25vw, 20px);
+  }
+  .eyebrow svg {
+    width: 2em;
+    color: var(--sun);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+  }
+  h1 {
+    margin: 24px 0 32px;
+    letter-spacing: -0.073em;
+    font-size: clamp(67px, 7.95vw, 157px);
+    line-height: 0.98;
+    font-weight: 600;
+  }
+  h1 span {
+    color: var(--sun);
+  }
+  p {
+    font-size: clamp(17px, 1.48vw, 24px);
+    font-weight: 400;
+    line-height: 1.43;
+    margin: 0;
+    max-width: 38ch;
+    letter-spacing: -0.02em;
+    text-wrap: pretty;
+  }
+  nav {
+    display: flex;
+    gap: clamp(18px, 2.1vw, 38px);
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 30px;
+  }
+  nav a {
+    font-size: clamp(16px, 1.34vw, 21px);
+    letter-spacing: -0.025em;
+    color: var(--sun);
+  }
+  nav a:first-child {
+    background: var(--sun);
+    padding: 14px 20px;
+    color: var(--ink);
+    box-shadow: 5px 5px var(--ink);
+  }
+  nav a:first-child:hover {
+    background: var(--paper);
+    text-decoration: none;
+  }
+  .record {
+    --w: min(33vw, 52svh, 600px);
+    width: var(--w);
+    min-width: 270px;
+    transform: rotate(-3deg);
+    margin-left: 2%;
+    position: relative;
+    isolation: isolate;
+  }
+  .vinyl {
+    width: 96%;
+    aspect-ratio: 1;
+    z-index: -1;
+    border-radius: 50%;
+    position: absolute;
+    right: -24%;
+    top: 4%;
+    box-shadow: 5px 7px #031c18;
+    display: grid;
+    place-items: center;
+    background:
+      repeating-radial-gradient(circle, transparent 0 2px, #a3d6c627 2.6px 3px),
+      conic-gradient(
+        from 80deg,
+        #101c1c,
+        #344b4b 16%,
+        #101717 21%,
+        #0a1412 37%,
+        #314344 50%,
+        #0d1817 58%,
+        #344b4b 80%,
+        #101c1c
+      );
+    border: 5px solid #0a1614;
+    transition: transform 0.45s cubic-bezier(0.18, 0.68, 0.3, 1);
+  }
+  .vinyl:before {
+    content: '';
+    width: 35%;
+    aspect-ratio: 1;
+    background: var(--sun);
+    border-radius: 50%;
+  }
+  .record:hover .vinyl {
+    transform: translateX(4%) rotate(8deg);
+  }
+  .album {
+    display: block;
+    position: relative;
+    aspect-ratio: 1;
+    background: #ffe590;
+    overflow: hidden;
+    box-shadow: 7px 9px 0 #082c25;
+  }
+  .album img {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .credits {
+    position: absolute;
+    inset: 7%;
+    border: 1px solid var(--forest);
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 24px;
+    font-size: clamp(24px, 3vw, 55px);
+    letter-spacing: -0.05em;
+    color: var(--forest);
+  }
+  .credits small {
+    font-size: 15px;
+    letter-spacing: 0;
+  }
+  .listen {
+    position: relative;
+    margin: 0;
+    background: white;
+    color: var(--ink);
+    box-shadow: 7px 9px 0 #082c25;
+    padding: 6px 12px 8px;
+  }
+  .listen iframe {
+    width: 100%;
+    border: none;
+    display: block;
+    height: 42px;
+  }
+  .artist {
+    display: flex;
+    justify-content: space-between;
+    color: var(--forest);
+    align-items: center;
+    font-size: clamp(13px, 1vw, 17px);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    gap: 8px;
+    padding: 6px 4px 7px;
+    border-bottom: 1px solid #d5ded9;
+  }
+  .artist small {
+    letter-spacing: 0;
+    font-size: 0.82em;
+  }
+  @media (max-width: 950px) and (min-width: 761px) {
+    main {
+      padding-inline: 4vw;
+      gap: 2vw;
+    }
+    .record {
+      --w: 34vw;
+    }
+    h1 {
+      font-size: 8vw;
+    }
+    nav {
+      gap: 15px;
+    }
+    nav a {
+      font-size: 15px;
+    }
+  }
+  @media (max-width: 760px) {
+    header {
+      padding: 14px 6vw 0;
+    }
+    header a:last-child {
+      font-size: 13px;
+    }
+    main {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0;
+      padding: 25px 6vw 42px;
+    }
+    .copy {
+      display: contents;
+    }
+    h1 {
+      font-size: min(15vw, 96px);
+      margin: 12px 0 28px;
+      order: 1;
+    }
+    .record {
+      --w: min(79%, 415px);
+      min-width: 0;
+      order: 2;
+      margin: 0 auto 35px 2%;
+    }
+    p {
+      order: 3;
+    }
+    nav {
+      order: 4;
+      margin-top: 20px;
+      gap: clamp(11px, 4vw, 25px);
+    }
+    nav a:first-child {
+      padding: 12px 15px;
+    }
+    .listen {
+      padding: 4px 6px;
+    }
+    .artist {
+      font-size: 14px;
+      padding-inline: 6px;
+    }
+    .eyebrow {
+      font-size: 14px;
+    }
+    nav a {
+      font-size: 15px;
+    }
+  }
+  @media (max-width: 365px) {
+    .artist {
+      font-size: 12px;
+      padding-inline: 1px;
+      gap: 4px;
+    }
+    nav a {
+      font-size: 14px;
+      gap: 0.36em;
+    }
+    nav a:first-child {
+      padding: 10px;
+    }
+    nav {
+      gap: 12px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    a :global(svg) {
+      transition: none !important;
+    }
+    .record:hover .vinyl {
+      transform: none;
+    }
+  }
+</style>
